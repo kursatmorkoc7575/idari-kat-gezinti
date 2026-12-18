@@ -9,8 +9,8 @@ canvas{display:block;touch-action:none}
 #yardim{position:fixed;left:12px;bottom:12px;background:#fffd;padding:6px 10px;border-radius:8px;color:#444}
 #kart{position:fixed;right:12px;top:12px;width:340px;max-height:calc(100% - 24px);overflow:auto;background:#fff;border-radius:12px;box-shadow:0 4px 18px #0003;display:none}
 #kart img{width:100%;display:block;background:#f3f1ee}
-#kart .ic{padding:12px 14px}#kart h3{margin:0 0 4px;font:600 18px Cambria,serif}#kart .m{color:#6B4A35;font-weight:600}
-#kart .o{font-size:20px;font-weight:700;margin:8px 0}#kart a{color:#6B4A35;word-break:break-all}
+#kart .ic{padding:12px 40px 12px 14px}#kart h3{margin:0 0 4px;font:600 18px Cambria,serif}#kart .m{color:#6B4A35;font-weight:600}
+#kart .og{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}#kart .og div{background:#f5f2ee;border-radius:8px;padding:6px 8px;text-align:center}#kart .og small{display:block;color:#7a6a5e;font-size:11px}#kart .og b{font-size:18px}#kart .sat{margin:6px 0;font-size:14px}#kart .sat span{color:#7a6a5e}#kart .not{color:#7a6a5e;font-size:12px;margin-top:8px}#kart a{color:#6B4A35;word-break:break-all}
 #kart .x{position:absolute;right:8px;top:6px;border:0;background:#fffc;border-radius:50%;width:28px;height:28px;font-size:18px;cursor:pointer}
 #nis{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #0008}
 </style></head>
@@ -25,7 +25,7 @@ canvas{display:block;touch-action:none}
 &nbsp;|&nbsp; adım <select id="adim"><option value=".01">1 cm</option><option value=".05">5 cm</option><option value=".1" selected>10 cm</option><option value=".25">25 cm</option></select>
 <div style="margin-top:6px"><button id="dsifir">Bu ürünü ilk yerine al</button> <button id="dindir">Yerleşimi indir (JSON)</button> <button id="dtumu">Tümünü sıfırla</button> <button onclick="duzen.style.display='none';secili=null;cerceve.visible=false">Kapat</button></div>
 <div style="color:#777;font-size:11px;margin-top:4px">Yön, bakış yönüne göredir. Değişiklik yalnız bu tarayıcıda saklanır; dosyaya yazılmaz.</div></div>
-<div id="kart"><button class="x" onclick="kart.style.display='none'">×</button><div id="foto"></div><div class="ic"><h3 id="kad"></h3><div class="o" id="kolcu"></div></div></div>
+<div id="kart"><button class="x" onclick="kart.style.display='none'">×</button><div class="ic"><h3 id="kad"></h3><div id="kolcu"></div></div><div id="foto"></div></div>
 <script type="module">
 import * as THREE from "./lib/three.module.min.js";
 import {OrbitControls} from "./lib/OrbitControls.js";
@@ -272,8 +272,15 @@ const ray = new THREE.Raycaster(), kart = document.getElementById("kart");
 function sec_(e) { ray.setFromCamera({x: e.clientX / innerWidth * 2 - 1, y: -e.clientY / innerHeight * 2 + 1}, kam);
   const h = ray.intersectObjects(tiklanir, true)[0]; if (!h) return; const kok = h.object.userData.kok; secSet(kok); const k = KATALOG[kok?.userData.k]; if (!k) return;
   document.getElementById("foto").innerHTML = k.foto.map(f => `<img src="${f}" alt="${k.ad}" referrerpolicy="no-referrer">`).join("");
-  document.getElementById("kad").textContent = k.ad; document.getElementById("kolcu").textContent = k.olcu + " mm";
+  document.getElementById("kad").textContent = k.ad; document.getElementById("kolcu").innerHTML = olcuHtml(k, kok.userData.id);
   kart.style.display = "block"; }
+function olcuHtml(k, id) {   // "G × D × Y (not)" ya da "ØÇ × Y" → etiketli kutular + malzeme, oda, adet
+  const m = k.olcu.match(/^(Ø)?(\d+) × (\d+)(?: × (\d+))?\s*(?:\((.*)\))?/), es = (t) => t.replace(/[<>&]/g, "");
+  const kutu = (a, v) => `<div><small>${a}</small><b>${v}</b> <small>mm</small></div>`;
+  const og = !m ? `<div style="grid-column:span 3">${es(k.olcu)} mm</div>` : m[1] ? kutu("Çap", m[2]) + kutu("Yükseklik", m[3]) : kutu("Genişlik", m[2]) + kutu("Derinlik", m[3]) + kutu("Yükseklik", m[4]);
+  const [oi] = id.split(":"), oda = ODALAR[oi], adet = tiklanir.filter(t => t.userData.id.split(":")[0] === oi && t.userData.k === secili.userData.k).length;
+  return `<div class="og">${og}</div>` + (k.malz ? `<div class="sat"><span>Malzeme:</span> ${es(k.malz)}</div>` : "") +
+    `<div class="sat"><span>Mahal:</span> ${es(oda.ad)} · <span>Adet:</span> ${adet}</div>` + (m && m[5] ? `<div class="not">Ölçü notu: ${es(m[5])}</div>` : ""); }
 function secSet(o) { secili = o; cerceve.setFromObject(o); cerceve.visible = true; duzen.style.display = "block"; document.getElementById("dad").textContent = (KATALOG[o.userData.k]?.ad || o.userData.k || "Aksesuar") + " — taşı / döndür"; }
 function guncelle() { const o = secili; o.updateMatrixWorld(true); o.userData.kutu.setFromObject(o); cerceve.setFromObject(o);
   KAYIT[o.userData.id] = {x: +o.position.x.toFixed(3), z: +o.position.z.toFixed(3), don: Math.round(o.rotation.y * 180 / Math.PI)}; localStorage.setItem("yerlesim_v1", JSON.stringify(KAYIT)); }
