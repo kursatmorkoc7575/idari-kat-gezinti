@@ -1,0 +1,328 @@
+[
+ {
+  "ad": "Makam odası",
+  "L": 5.76,
+  "W": 3.79,
+  "kapi": 5.0,
+  "esyalar": [
+   {
+    "tip": "konsol",
+    "x": 0.26,
+    "z": 1.895,
+    "don": 90,
+    "k": "konsol",
+    "p": {}
+   },
+   {
+    "tip": "nexa",
+    "x": 0.95,
+    "z": 1.895,
+    "don": 90,
+    "k": "nexa",
+    "p": {}
+   },
+   {
+    "tip": "meliades",
+    "x": 1.9,
+    "z": 1.895,
+    "don": -90,
+    "k": "meliades",
+    "p": {}
+   },
+   {
+    "tip": "bk03ck",
+    "x": 5.37,
+    "z": 1.6,
+    "don": -90,
+    "k": "bk03ck",
+    "p": {}
+   },
+   {
+    "tip": "laluce",
+    "x": 4.46,
+    "z": 1.6,
+    "don": 0,
+    "k": "laluce68",
+    "p": {
+     "w": 0.68,
+     "d": 0.68
+    }
+   },
+   {
+    "tip": "bk03tk",
+    "x": 4.26,
+    "z": 0.8,
+    "don": 0,
+    "k": "bk03tk",
+    "p": {}
+   },
+   {
+    "tip": "bk03tk",
+    "x": 4.26,
+    "z": 2.4,
+    "don": 180,
+    "k": "bk03tk",
+    "p": {}
+   },
+   {
+    "tip": "tablo",
+    "x": 0,
+    "z": 1.895,
+    "don": 90,
+    "k": null,
+    "p": {
+     "w": 1.2,
+     "h": 0.8
+    }
+   }
+  ],
+  "zemin": "parke"
+ },
+ {
+  "ad": "Çalışma odası",
+  "L": 5.73,
+  "W": 3.8,
+  "kapi": 1.6,
+  "esyalar": [
+   {
+    "tip": "box",
+    "x": 2.45,
+    "z": 1.9,
+    "don": 0,
+    "k": "box",
+    "p": {}
+   },
+   {
+    "tip": "cs01",
+    "x": 1.8,
+    "z": 0.75,
+    "don": 0,
+    "k": "cs01",
+    "p": {}
+   },
+   {
+    "tip": "cs01",
+    "x": 1.8,
+    "z": 3.05,
+    "don": 180,
+    "k": "cs01",
+    "p": {}
+   },
+   {
+    "tip": "cs01",
+    "x": 3.1,
+    "z": 0.75,
+    "don": 0,
+    "k": "cs01",
+    "p": {}
+   },
+   {
+    "tip": "cs01",
+    "x": 3.1,
+    "z": 3.05,
+    "don": 180,
+    "k": "cs01",
+    "p": {}
+   },
+   {
+    "tip": "doffice",
+    "x": 5.52,
+    "z": 1.49,
+    "don": -90,
+    "k": "doffice",
+    "p": {}
+   },
+   {
+    "tip": "doffice",
+    "x": 5.52,
+    "z": 2.31,
+    "don": -90,
+    "k": "doffice",
+    "p": {}
+   }
+  ],
+  "zemin": "parke"
+ },
+ {
+  "ad": "Toplantı odası",
+  "L": 3.03,
+  "W": 4.24,
+  "cephe": false,
+  "acik": true,
+  "yanCam": "sol",
+  "yanKapi": {
+   "taraf": "sol",
+   "z": 3.49
+  },
+  "esyalar": [
+   {
+    "tip": "convivium",
+    "x": 1.515,
+    "z": 2.12,
+    "don": 90,
+    "k": "conv240",
+    "p": {}
+   },
+   {
+    "tip": "cs01ss",
+    "x": 0.715,
+    "z": 1.32,
+    "don": 90,
+    "k": "cs01ss",
+    "p": {}
+   },
+   {
+    "tip": "cs01ss",
+    "x": 2.315,
+    "z": 1.32,
+    "don": -90,
+    "k": "cs01ss",
+    "p": {}
+   },
+   {
+    "tip": "cs01ss",
+    "x": 0.715,
+    "z": 2.12,
+    "don": 90,
+    "k": "cs01ss",
+    "p": {}
+   },
+   {
+    "tip": "cs01ss",
+    "x": 2.315,
+    "z": 2.12,
+    "don": -90,
+    "k": "cs01ss",
+    "p": {}
+   },
+   {
+    "tip": "cs01ss",
+    "x": 0.715,
+    "z": 2.92,
+    "don": 90,
+    "k": "cs01ss",
+    "p": {}
+   },
+   {
+    "tip": "cs01ss",
+    "x": 2.315,
+    "z": 2.92,
+    "don": -90,
+    "k": "cs01ss",
+    "p": {}
+   },
+   {
+    "tip": "cs01ss",
+    "x": 1.515,
+    "z": 0.62,
+    "don": 0,
+    "k": "cs01ss",
+    "p": {}
+   },
+   {
+    "tip": "cs01ss",
+    "x": 1.515,
+    "z": 3.62,
+    "don": 180,
+    "k": "cs01ss",
+    "p": {}
+   }
+  ],
+  "zemin": "parke"
+ },
+ {
+  "ad": "Bekleme alanı",
+  "L": 4.45,
+  "W": 3.3,
+  "cephe": false,
+  "acik": true,
+  "yanYok": "sag",
+  "esyalar": [
+   {
+    "tip": "bk03ck",
+    "x": 1.15,
+    "z": 0.38,
+    "don": 0,
+    "k": "bk03ck",
+    "p": {}
+   },
+   {
+    "tip": "bk03tk",
+    "x": 2.66,
+    "z": 1.25,
+    "don": -90,
+    "k": "bk03tk",
+    "p": {}
+   },
+   {
+    "tip": "laluce",
+    "x": 1.15,
+    "z": 1.2,
+    "don": 0,
+    "k": "laluce68",
+    "p": {
+     "w": 0.55,
+     "d": 0.55
+    }
+   },
+   {
+    "tip": "tablo",
+    "x": 1.15,
+    "z": 0,
+    "don": 0,
+    "k": null,
+    "p": {}
+   },
+   {
+    "tip": "bitki",
+    "x": 0.22,
+    "z": 0.3,
+    "don": 0,
+    "k": null,
+    "p": {}
+   }
+  ],
+  "zemin": "hali"
+ },
+ {
+  "ad": "Giriş",
+  "L": 5.26,
+  "W": 3.03,
+  "cephe": false,
+  "giris": true,
+  "acik": true,
+  "esyalar": [],
+  "zemin": "hali"
+ },
+ {
+  "ad": "WC-1",
+  "L": 1.35,
+  "W": 2.2,
+  "kapi": 0.48,
+  "cephe": false,
+  "tur": "wc",
+  "on": "duvar",
+  "esyalar": [],
+  "zemin": "karo"
+ },
+ {
+  "ad": "WC-2",
+  "L": 1.3,
+  "W": 2.4,
+  "cephe": false,
+  "tur": "wc",
+  "on": "duvar",
+  "esyalar": [],
+  "zemin": "karo"
+ },
+ {
+  "ad": "Mutfak",
+  "L": 1.5,
+  "W": 2.4,
+  "cephe": false,
+  "tur": "mutfak",
+  "on": "duvar",
+  "esyalar": [],
+  "zemin": "karo"
+ }
+]
