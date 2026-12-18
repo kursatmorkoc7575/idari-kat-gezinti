@@ -25,7 +25,7 @@ canvas{display:block;touch-action:none}
 &nbsp;|&nbsp; adım <select id="adim"><option value=".01">1 cm</option><option value=".05">5 cm</option><option value=".1" selected>10 cm</option><option value=".25">25 cm</option></select>
 <div style="margin-top:6px"><button id="dsifir">Bu ürünü ilk yerine al</button> <button id="dindir">Yerleşimi indir (JSON)</button> <button id="dtumu">Tümünü sıfırla</button> <button onclick="duzen.style.display='none';secili=null;cerceve.visible=false">Kapat</button></div>
 <div style="color:#777;font-size:11px;margin-top:4px">Yön, bakış yönüne göredir. Değişiklik yalnız bu tarayıcıda saklanır; dosyaya yazılmaz.</div></div>
-<div id="kart"><button class="x" onclick="kart.style.display='none'">×</button><div id="foto"></div><div class="ic"><h3 id="kad"></h3><div class="m" id="kmarka"></div><div class="o" id="kolcu"></div></div></div>
+<div id="kart"><button class="x" onclick="kart.style.display='none'">×</button><div id="foto"></div><div class="ic"><h3 id="kad"></h3><div class="o" id="kolcu"></div></div></div>
 <script type="module">
 import * as THREE from "./lib/three.module.min.js";
 import {OrbitControls} from "./lib/OrbitControls.js";
@@ -271,8 +271,8 @@ addEventListener("pointerup", e => { if (surukle && tasindi < 6) sec_(e); surukl
 const ray = new THREE.Raycaster(), kart = document.getElementById("kart");
 function sec_(e) { ray.setFromCamera({x: e.clientX / innerWidth * 2 - 1, y: -e.clientY / innerHeight * 2 + 1}, kam);
   const h = ray.intersectObjects(tiklanir, true)[0]; if (!h) return; const kok = h.object.userData.kok; secSet(kok); const k = KATALOG[kok?.userData.k]; if (!k) return;
-  document.getElementById("foto").innerHTML = k.foto.map(f => `<img src="${f}" alt="${k.marka}" referrerpolicy="no-referrer">`).join("");
-  document.getElementById("kad").textContent = k.ad; document.getElementById("kmarka").textContent = k.marka; document.getElementById("kolcu").textContent = k.olcu + " mm";
+  document.getElementById("foto").innerHTML = k.foto.map(f => `<img src="${f}" alt="${k.ad}" referrerpolicy="no-referrer">`).join("");
+  document.getElementById("kad").textContent = k.ad; document.getElementById("kolcu").textContent = k.olcu + " mm";
   kart.style.display = "block"; }
 function secSet(o) { secili = o; cerceve.setFromObject(o); cerceve.visible = true; duzen.style.display = "block"; document.getElementById("dad").textContent = (KATALOG[o.userData.k]?.ad || o.userData.k || "Aksesuar") + " — taşı / döndür"; }
 function guncelle() { const o = secili; o.updateMatrixWorld(true); o.userData.kutu.setFromObject(o); cerceve.setFromObject(o);
