@@ -39,9 +39,11 @@ for (const [ad, dosya] of [["cs01", "CS01"], ["cs01ss", "CS01_SS"]]) { const sc 
   URUN[ad] = () => { const k = sc.clone(true); k.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); return k; }; }
 
 // VİVİN bekleme koltuğu BK01_01: TK tekli, CK çiftli — modelin orijini kayık; tabana ve merkeze oturtulur (+z ön)
+let KUMAS = null;   // BK01_01_CK açık gri kumaş malzemesi; bk03 koltuklarda kullanılır
 for (const [ad, dosya] of [["bk01tk", "BK01_01_TK"], ["bk01ck", "BK01_01_CK"], ["bk03tk", "BK01_03_TK"], ["bk03ck", "BK01_03_CK"]]) { const sc = (await new GLTFLoader().loadAsync(`m/${dosya}.glb`)).scene; sc.traverse(o => { if (o.isCamera) o.visible = false; });
   sc.traverse(o => { if (o.isMesh && o.material.map) { o.material.roughness = Math.max(o.material.roughness, .85); o.material.map.anisotropy = 8; } });   // yalnız görüntüde: parlak kumaş dokusu mat (GLB değişmez)
-  if (ad === "bk03ck") sc.traverse(o => { if (o.isMesh && o.material.map) { o.material = o.material.clone(); o.material.color.set(0xC86A4C); } });   // kullanıcı: koltukların hepsi kiremit — krem kumaş görüntüde kiremide boyanır (GLB değişmez)
+  if (ad === "bk01ck") sc.traverse(o => { if (o.isMesh && o.material.map && !KUMAS) KUMAS = o.material; });
+  if (ad === "bk03ck" || ad === "bk03tk") sc.traverse(o => { if (o.isMesh && o.material.map && KUMAS) o.material = KUMAS.clone(); });   // kullanıcı 19.12: koltuklar kiremit olmasın — BK01_01 açık gri kumaş (yalnız görüntü, GLB değişmez)
   const b = new THREE.Box3().setFromObject(sc), c = b.getCenter(new THREE.Vector3()); sc.position.set(-c.x, -b.min.y, -c.z); URUN[ad] = () => { const g = new THREE.Group(); g.add(sc.clone(true)); g.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); return g; }; }
 
 // Bekleme aksesuarı (VARSAYIM, ürün seçilmedi): duvar tablosu + saksı bitkisi — basit hacim
